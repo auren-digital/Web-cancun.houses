@@ -1,21 +1,20 @@
-# Cancún Houses — Web
+# Bienvenido a casa, bienvenido a Cancún — Sitio web
 
-Sitio público responsive para Cancún Houses, construido desde cero con la identidad visual de marca proporcionada.
+Sitio público responsive de la plataforma **Bienvenido a casa, bienvenido a Cancún**.
 
 ## Archivos
 - `index.html`: portada, buscador, catálogo de alojamientos, experiencia y contacto.
 - `styles.css`: sistema visual y adaptación móvil.
-- `app.js`: filtros por tipo, favoritos visuales, validación básica de fechas y mensajes de demostración.
-- `favicon.svg`: símbolo de marca simplificado para la pestaña del navegador.
+- `app.js`: filtros por tipo, favoritos visuales y validación básica de fechas.
+- `favicon.svg`: símbolo de marca para la pestaña del navegador.
 
 ## Estado
-Primera entrega de interfaz funcional de demostración. Los nombres, fotos y precios del catálogo son ilustrativos. No se crean reservas reales ni se procesan pagos todavía.
+Interfaz de demostración. El inventario, las fotografías, tarifas y reseñas deben sustituirse por datos verificados. Las reservas y pagos reales requieren la API desplegada y configurada.
 
-## Siguiente integración
-1. Conectar el catálogo con `Api-cancun.houses`.
-2. Implementar fichas y disponibilidad real por fechas.
-3. Crear solicitudes de reserva y confirmación desde el backend.
-4. Incorporar pagos después de definir proveedor y credenciales.
-5. Reemplazar el inventario ilustrativo por propiedades verificadas.
+## Integración
+1. Conectar el catálogo con la API independiente del proyecto.
+2. Implementar fichas y disponibilidad por fechas.
+3. Crear solicitudes de reserva y confirmaciones desde el backend.
+4. Integrar pagos tras configurar proveedor y credenciales.
 
-Compatible con hosting estático. Configurar la URL pública de la API al desplegar; nunca exponer secretos en el frontend.
+Compatible con hosting estático. Nunca exponer secretos en el frontend.
