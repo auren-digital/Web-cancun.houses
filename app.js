@@ -1,5 +1,5 @@
 (() => {
-  const API = String(window.CANCUN_HOUSES_API || "").trim().replace(/\\/$/, "");
+  const API = String(window.CANCUN_HOUSES_API || "").trim().replace(/\/$/, "");
   const $ = id => document.getElementById(id);
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const notify = message => {
