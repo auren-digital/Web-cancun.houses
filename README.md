@@ -11,15 +11,15 @@ Sitio público de reservaciones para las dos propiedades del proyecto: **Hornos*
 ## Estructura
 - `index.html`: portada, consulta de disponibilidad, dos fichas de propiedad, propuesta de valor y contacto.
 - `styles.css`: sistema visual responsive.
-- `app.js`: carga Hornos y Lima desde la API, consulta disponibilidad y envía solicitudes de reservación.
+- `config.js`: URL pública de la API (vacía hasta que exista un despliegue HTTPS verificado).
+- `app.js`: navegación, consulta de propiedades, validación de disponibilidad y envío de solicitudes con nombre, correo, teléfono opcional y mensaje.
 - `favicon.svg`: símbolo de marca.
 
 ## Integración con API Cancún Houses
-Antes de `app.js`, define la URL pública de la API:
+Edita `config.js` y define la URL pública de la API (debe terminar en `/api/v1`):
 
-```html
-<script>window.CANCUN_HOUSES_API = "https://TU-API-PUBLICA";</script>
-<script src="app.js"></script>
+```js
+window.CANCUN_HOUSES_API = "https://TU-API-PUBLICA/api/v1";
 ```
 
 El frontend utiliza:
@@ -27,7 +27,7 @@ El frontend utiliza:
 - `GET /api/v1/availability?propertyId=...&checkIn=YYYY-MM-DD&checkOut=YYYY-MM-DD`
 - `POST /api/v1/bookings`
 
-La API debe tener registradas las propiedades con slugs `hornos` y `lima`. El formulario crea solicitudes pendientes; la confirmación corresponde al equipo. No procesa pagos.
+La API debe tener registradas las propiedades con slugs `hornos` y `lima`. El formulario consulta disponibilidad y crea solicitudes pendientes; la confirmación corresponde al equipo. No procesa pagos. Mientras `config.js` esté vacío, el formulario muestra claramente que la API no está conectada y no simula una reserva.
 
 ## Contenido pendiente de validar
 Las imágenes de las fichas son fotografías de referencia, no fotografías confirmadas de las casas. Sustituirlas por las fotografías reales. También completar descripciones, amenidades, capacidad, tarifas, políticas y datos de contacto aprobados antes de publicar como información comercial definitiva.
