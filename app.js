@@ -160,8 +160,10 @@
         result.innerHTML = "";
         const title = document.createElement("h3"); title.textContent = "Solicitud recibida";
         const folio = document.createElement("p"); folio.textContent = "Tu folio es " + booking.folio + ".";
+        const total = document.createElement("p");
+        total.textContent = booking.totalAmount > 0 ? "Estancia: " + booking.nights + " noches · Importe estimado: " + new Intl.NumberFormat("es-MX", { style:"currency", currency:booking.currency || "MXN" }).format(booking.totalAmount) : "El importe se confirmará cuando se configure la tarifa de esta propiedad.";
         const note = document.createElement("small"); note.textContent = "Tu solicitud está pendiente de confirmación. El equipo revisará los datos y se pondrá en contacto contigo. No se realizó ningún cobro.";
-        result.append(title,folio,note); result.hidden = false;
+        result.append(title,folio,total,note); result.hidden = false;
         reserveForm.reset();
       } catch (error) {
         result.textContent = error.message; result.hidden = false;
