@@ -1,4 +1,25 @@
 (() => {
+  const API = String(window.CANCUN_HOUSES_API || "").trim().replace(/\\/$/, "");
+  const $ = id => document.getElementById(id);
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const notify = message => {
+    const el = $("toast");
+    if (!el) return;
+    el.textContent = message; el.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+  };
+  const api = async (path, options = {}) => {
+    if (!API) throw new Error("La API de reservaciones todavía no está conectada.");
+    const response = await fetch(API + path, {
+      ...options,
+      headers: { "Content-Type":"application/json", ...(options.headers || {}) }
+    });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(body.error?.message || "No fue posible completar la solicitud.");
+    return body.data ?? body;
+  };
+
   const nav = document.querySelector(".main-nav");
   const menuButton = document.querySelector(".mobile-menu");
   if (menuButton && nav) {
@@ -16,85 +37,148 @@
     }));
   }
 
-  const search = document.getElementById("search-form");
-  if (search) {
-    const arrival = document.getElementById("checkin");
-    const departure = document.getElementById("checkout");
-    const today = new Date();
-    const minDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    arrival.min = minDate; departure.min = minDate;
+  const today = new Date();
+  const minDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+  const setDateRules = (arrival, departure) => {
+    if (!arrival || !departure) return;
+    arrival.min = minDate;
+    departure.min = arrival.value || minDate;
     arrival.addEventListener("change", () => {
       departure.min = arrival.value || minDate;
       if (departure.value && departure.value <= arrival.value) departure.value = "";
     });
+  };
+
+  let properties = [];
+  const propertyBySlug = slug => properties.find(item => item.slug === slug);
+  const loadProperties = async () => {
+    if (!API) return;
+    try {
+      properties = await api("/properties");
+      const homeSelect = $("property");
+      if (homeSelect) {
+        const selected = homeSelect.value;
+        homeSelect.innerHTML = '<option value="">Hornos o Lima</option>' + properties.map(p => '<option value="' + escapeHtml(p.slug) + '">' + escapeHtml(p.name) + '</option>').join("");
+        homeSelect.value = selected;
+      }
+      const reserveSelect = $("reserve-property");
+      if (reserveSelect) {
+        const selected = new URLSearchParams(location.search).get("propiedad") || reserveSelect.value;
+        reserveSelect.innerHTML = '<option value="">Selecciona una casa</option>' + properties.map(p => '<option value="' + escapeHtml(p.slug) + '">' + escapeHtml(p.name) + '</option>').join("");
+        reserveSelect.value = selected;
+      }
+      document.querySelectorAll("[data-property-card]").forEach(card => {
+        const p = propertyBySlug(card.dataset.propertyCard);
+        if (!p) return;
+        const description = card.querySelector("[data-property-description]");
+        if (description && p.description) description.textContent = p.description;
+      });
+    } catch (error) {
+      console.warn("No se pudieron cargar las propiedades:", error.message);
+    }
+  };
+
+  const search = $("search-form");
+  if (search) {
+    const arrival = $("checkin"), departure = $("checkout");
+    setDateRules(arrival, departure);
     search.addEventListener("submit", event => {
       event.preventDefault();
-      const property = document.getElementById("property").value;
-      const checkin = arrival.value, checkout = departure.value;
-      const guests = document.getElementById("guests").value;
-      const toast = document.getElementById("toast");
-      const notify = message => {
-        toast.textContent = message; toast.classList.add("show");
-        window.clearTimeout(window.__toastTimer);
-        window.__toastTimer = window.setTimeout(() => toast.classList.remove("show"), 3200);
-      };
-      if (!property) { notify("Selecciona Hornos o Lima."); return; }
-      if (!checkin || !checkout) { notify("Selecciona llegada y salida."); return; }
-      if (checkout <= checkin) { notify("La salida debe ser posterior a la llegada."); return; }
-      const params = new URLSearchParams({ propiedad: property, llegada: checkin, salida: checkout, huespedes: guests });
-      window.location.href = "reservar.html?" + params.toString();
+      const property = $("property").value;
+      const guests = $("guests").value;
+      if (!property) return notify("Selecciona Hornos o Lima.");
+      if (!arrival.value || !departure.value) return notify("Selecciona llegada y salida.");
+      if (departure.value <= arrival.value) return notify("La salida debe ser posterior a la llegada.");
+      const params = new URLSearchParams({ propiedad:property, llegada:arrival.value, salida:departure.value, huespedes:guests });
+      location.href = "reservar.html?" + params.toString();
     });
   }
 
-  const reserveForm = document.getElementById("reserve-form");
+  const reserveForm = $("reserve-form");
   if (reserveForm) {
-    const params = new URLSearchParams(window.location.search);
-    const prop = document.getElementById("reserve-property");
-    const checkin = document.getElementById("reserve-checkin");
-    const checkout = document.getElementById("reserve-checkout");
-    const guests = document.getElementById("reserve-guests");
-    if (params.has("propiedad")) prop.value = params.get("propiedad");
-    if (params.has("llegada")) checkin.value = params.get("llegada");
-    if (params.has("salida")) checkout.value = params.get("salida");
+    const params = new URLSearchParams(location.search);
+    const property = $("reserve-property"), arrival = $("reserve-checkin"), departure = $("reserve-checkout");
+    const guests = $("reserve-guests"), result = $("reserve-result");
+    if (params.has("propiedad")) property.value = params.get("propiedad");
+    if (params.has("llegada")) arrival.value = params.get("llegada");
+    if (params.has("salida")) departure.value = params.get("salida");
     if (params.has("huespedes")) guests.value = params.get("huespedes");
-    const today = new Date();
-    const minDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    checkin.min = minDate; checkout.min = checkin.value || minDate;
-    checkin.addEventListener("change", () => {
-      checkout.min = checkin.value || minDate;
-      if (checkout.value && checkout.value <= checkin.value) checkout.value = "";
-    });
-    reserveForm.addEventListener("submit", event => {
-      event.preventDefault();
-      if (!prop.value || !checkin.value || !checkout.value || checkout.value <= checkin.value) {
-        document.getElementById("reserve-result").textContent = "Revisa la propiedad y las fechas. La salida debe ser posterior a la llegada.";
-        document.getElementById("reserve-result").hidden = false;
-        return;
+    setDateRules(arrival, departure);
+
+    const checkAvailability = async () => {
+      const selected = propertyBySlug(property.value);
+      if (!selected || !arrival.value || !departure.value || departure.value <= arrival.value) return;
+      result.hidden = false;
+      result.textContent = "Consultando disponibilidad…";
+      try {
+        const availability = await api("/availability?"+new URLSearchParams({
+          propertyId:selected.id, checkIn:arrival.value, checkOut:departure.value
+        }));
+        result.textContent = availability.available
+          ? "Las fechas aparecen disponibles. Completa tus datos para enviar la solicitud."
+          : "Estas fechas no están disponibles. Prueba con otras fechas.";
+        result.dataset.available = String(availability.available);
+      } catch (error) {
+        result.textContent = error.message;
+        result.dataset.available = "false";
       }
-      const name = prop.value === "hornos" ? "Hornos" : "Lima";
-      const result = document.getElementById("reserve-result");
-      result.innerHTML = "";
-      const heading = document.createElement("h3"); heading.textContent = "Consulta preparada";
-      const detail = document.createElement("p");
-      detail.textContent = name + " · " + checkin.value + " al " + checkout.value + " · " + guests.value + " huésped(es)";
-      const warning = document.createElement("small");
-      warning.textContent = "Todavía no se ha consultado disponibilidad. Esta plataforma no ha enviado una reserva ni procesado un pago.";
-      result.append(heading, detail, warning); result.hidden = false;
+    };
+    [property,arrival,departure].forEach(el => el.addEventListener("change", checkAvailability));
+    reserveForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!property.value || !arrival.value || !departure.value || departure.value <= arrival.value) {
+        result.textContent = "Revisa la propiedad y las fechas. La salida debe ser posterior a la llegada.";
+        result.hidden = false; return;
+      }
+      const selected = propertyBySlug(property.value);
+      if (!API) {
+        result.textContent = "El formulario está preparado, pero la API aún no está conectada. No se ha enviado ninguna reserva.";
+        result.hidden = false; return;
+      }
+      if (!selected) {
+        result.textContent = "No se pudo identificar la propiedad. Actualiza la página e inténtalo de nuevo.";
+        result.hidden = false; return;
+      }
+      const submit = reserveForm.querySelector('button[type="submit"]');
+      submit.disabled = true; submit.textContent = "Enviando solicitud…";
+      try {
+        const availability = await api("/availability?"+new URLSearchParams({
+          propertyId:selected.id, checkIn:arrival.value, checkOut:departure.value
+        }));
+        if (!availability.available) throw new Error("Las fechas ya no están disponibles. Elige otras fechas.");
+        const payload = {
+          propertyId:selected.id,
+          guestName:$("guest-name").value.trim(),
+          guestEmail:$("guest-email").value.trim(),
+          guestPhone:$("guest-phone").value.trim(),
+          guests:Number(guests.value),
+          checkIn:arrival.value,
+          checkOut:departure.value,
+          message:$("guest-message").value.trim()
+        };
+        const booking = await api("/bookings",{method:"POST",body:JSON.stringify(payload)});
+        result.innerHTML = "";
+        const title = document.createElement("h3"); title.textContent = "Solicitud recibida";
+        const folio = document.createElement("p"); folio.textContent = "Tu folio es " + booking.folio + ".";
+        const note = document.createElement("small"); note.textContent = "Tu solicitud está pendiente de confirmación. El equipo revisará los datos y se pondrá en contacto contigo. No se realizó ningún cobro.";
+        result.append(title,folio,note); result.hidden = false;
+        reserveForm.reset();
+      } catch (error) {
+        result.textContent = error.message; result.hidden = false;
+      } finally {
+        submit.disabled = false; submit.textContent = "Enviar solicitud de reservación";
+      }
     });
   }
-})();
 
-  // Accesos flotantes de contacto (preparados visualmente; integraciones pendientes).
+  loadProperties();
+
+  // Floating contact shortcuts are visual placeholders until the integrations are enabled.
   const floatingActions = document.createElement("div");
   floatingActions.className = "floating-actions";
-  floatingActions.setAttribute("aria-label", "Accesos rápidos");
+  floatingActions.setAttribute("aria-label","Accesos rápidos");
   floatingActions.innerHTML = `
-    <button class="floating-action floating-chat" type="button" aria-label="Chat de ayuda, próximamente" title="Chat de ayuda · Próximamente">
-      <span class="floating-action-icon" aria-hidden="true">✦</span>
-      <span class="floating-action-label">Chat</span>
-    </button>
-    <button class="floating-action floating-whatsapp" type="button" aria-label="WhatsApp, próximamente" title="WhatsApp · Próximamente">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 3.9A11.8 11.8 0 0 0 1.6 18.1L0 24l6-1.6A11.8 11.8 0 0 0 20.1 3.9ZM12 21a9.1 9.1 0 0 1-4.6-1.2l-.3-.2-3.5.9.9-3.4-.2-.4A9.1 9.1 0 1 1 12 21Zm5-6.8c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a7.5 7.5 0 0 1-2.2-1.4 8.3 8.3 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5H7.4c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a10.8 10.8 0 0 0 4.2 3.7c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.2-.2-.5-.3Z"/></svg>
-      <span class="floating-action-label">WhatsApp</span>
-    </button>`;
+    <button class="floating-action floating-chat" type="button" aria-label="Chat de ayuda, próximamente" title="Chat de ayuda · Próximamente"><span class="floating-action-icon" aria-hidden="true">✦</span><span class="floating-action-label">Chat</span></button>
+    <button class="floating-action floating-whatsapp" type="button" aria-label="WhatsApp, próximamente" title="WhatsApp · Próximamente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 3.9A11.8 11.8 0 0 0 1.6 18.1L0 24l6-1.6A11.8 11.8 0 0 0 20.1 3.9ZM12 21a9.1 9.1 0 0 1-4.6-1.2l-.3-.2-3.5.9.9-3.4-.2-.4A9.1 9.1 0 1 1 12 21Zm5-6.8c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a7.5 7.5 0 0 1-2.2-1.4 8.3 8.3 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5H7.4c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a10.8 10.8 0 0 0 4.2 3.7c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.2-.2-.5-.3Z"/></svg><span class="floating-action-label">WhatsApp</span></button>`;
   document.body.appendChild(floatingActions);
+})();
