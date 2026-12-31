@@ -83,3 +83,18 @@
     });
   }
 })();
+
+  // Accesos flotantes de contacto (preparados visualmente; integraciones pendientes).
+  const floatingActions = document.createElement("div");
+  floatingActions.className = "floating-actions";
+  floatingActions.setAttribute("aria-label", "Accesos rápidos");
+  floatingActions.innerHTML = `
+    <button class="floating-action floating-chat" type="button" aria-label="Chat de ayuda, próximamente" title="Chat de ayuda · Próximamente">
+      <span class="floating-action-icon" aria-hidden="true">✦</span>
+      <span class="floating-action-label">Chat</span>
+    </button>
+    <button class="floating-action floating-whatsapp" type="button" aria-label="WhatsApp, próximamente" title="WhatsApp · Próximamente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 3.9A11.8 11.8 0 0 0 1.6 18.1L0 24l6-1.6A11.8 11.8 0 0 0 20.1 3.9ZM12 21a9.1 9.1 0 0 1-4.6-1.2l-.3-.2-3.5.9.9-3.4-.2-.4A9.1 9.1 0 1 1 12 21Zm5-6.8c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a7.5 7.5 0 0 1-2.2-1.4 8.3 8.3 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5H7.4c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a10.8 10.8 0 0 0 4.2 3.7c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.2-.2-.5-.3Z"/></svg>
+      <span class="floating-action-label">WhatsApp</span>
+    </button>`;
+  document.body.appendChild(floatingActions);
