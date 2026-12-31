@@ -31,3 +31,10 @@ footer nav{display:flex;gap:14px}footer nav a{color:var(--ocean);font-weight:700
 .floating-action-label{white-space:nowrap}
 .floating-action:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 @media(max-width:720px){.floating-actions{right:14px;bottom:14px;gap:9px}.floating-action{height:49px;min-width:49px;padding:0 13px}.floating-action svg{width:23px;height:23px}}
+
+/* Reservation request form */
+.reserve-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.reserve-form textarea{width:100%;min-height:90px;padding:13px 15px;border:1px solid #d9dedc;border-radius:10px;background:#fff;color:#17343a;font:inherit;resize:vertical}
+.reserve-form input,.reserve-form select{max-width:100%}
+.reserve-form button:disabled{opacity:.65;cursor:wait}
+@media(max-width:640px){.reserve-contact-grid{grid-template-columns:1fr}}
