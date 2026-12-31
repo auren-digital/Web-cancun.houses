@@ -34,3 +34,17 @@ Las imágenes de las fichas son fotografías de referencia, no fotografías conf
 
 ## Publicación
 Hosting estático compatible. No colocar credenciales privadas en el frontend. La publicación en Hostinger requiere configurar el destino de despliegue del repositorio y sus credenciales de hosting.
+
+
+## Despliegue automático en Hostinger
+
+El workflow `.github/workflows/deploy-hostinger.yml` valida las páginas y publica el sitio en cada push a `main`. Para activarlo, configura estos GitHub Actions Repository Secrets en Settings → Secrets and variables → Actions:
+
+| Secret | Valor |
+|---|---|
+| `HOSTINGER_FTP_SERVER` | Host FTP de Hostinger, sin protocolo |
+| `HOSTINGER_FTP_USERNAME` | Usuario FTP del sitio |
+| `HOSTINGER_FTP_PASSWORD` | Contraseña FTP |
+| `HOSTINGER_WEB_FTP_SERVER_DIR` | Directorio exclusivo del sitio público, por ejemplo `/public_html/` |
+
+Usa un directorio distinto al del dashboard y al de cualquier otro proyecto. Si faltan secretos, el workflow omite la publicación sin intentar subir archivos. La URL de la API se configura por separado en `config.js`; no publiques credenciales privadas en ese archivo.
