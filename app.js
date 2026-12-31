@@ -1,84 +1,85 @@
 (() => {
-  const toast = document.getElementById("toast");
-  const property = document.getElementById("property");
-  const arrival = document.getElementById("checkin");
-  const departure = document.getElementById("checkout");
-  const guests = document.getElementById("guests");
-  const form = document.getElementById("search-form");
-  const menuButton = document.querySelector(".mobile-menu");
   const nav = document.querySelector(".main-nav");
-  let toastTimer;
-
-  function notify(message) {
-    toast.textContent = message;
-    toast.classList.add("show");
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => toast.classList.remove("show"), 3600);
+  const menuButton = document.querySelector(".mobile-menu");
+  if (menuButton && nav) {
+    menuButton.addEventListener("click", () => {
+      const open = nav.classList.toggle("mobile-open");
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      menuButton.textContent = open ? "×" : "☰";
+    });
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      nav.classList.remove("mobile-open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Abrir menú");
+      menuButton.textContent = "☰";
+    }));
   }
 
-  const now = new Date();
-  const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  arrival.min = localToday;
-  departure.min = localToday;
-
-  arrival.addEventListener("change", () => {
-    departure.min = arrival.value || localToday;
-    if (departure.value && departure.value <= arrival.value) departure.value = "";
-  });
-
-  document.querySelectorAll(".property-link").forEach(link => {
-    link.addEventListener("click", () => {
-      property.value = link.dataset.property;
-      property.dispatchEvent(new Event("change", { bubbles: true }));
+  const search = document.getElementById("search-form");
+  if (search) {
+    const arrival = document.getElementById("checkin");
+    const departure = document.getElementById("checkout");
+    const today = new Date();
+    const minDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    arrival.min = minDate; departure.min = minDate;
+    arrival.addEventListener("change", () => {
+      departure.min = arrival.value || minDate;
+      if (departure.value && departure.value <= arrival.value) departure.value = "";
     });
-  });
+    search.addEventListener("submit", event => {
+      event.preventDefault();
+      const property = document.getElementById("property").value;
+      const checkin = arrival.value, checkout = departure.value;
+      const guests = document.getElementById("guests").value;
+      const toast = document.getElementById("toast");
+      const notify = message => {
+        toast.textContent = message; toast.classList.add("show");
+        window.clearTimeout(window.__toastTimer);
+        window.__toastTimer = window.setTimeout(() => toast.classList.remove("show"), 3200);
+      };
+      if (!property) { notify("Selecciona Hornos o Lima."); return; }
+      if (!checkin || !checkout) { notify("Selecciona llegada y salida."); return; }
+      if (checkout <= checkin) { notify("La salida debe ser posterior a la llegada."); return; }
+      const params = new URLSearchParams({ propiedad: property, llegada: checkin, salida: checkout, huespedes: guests });
+      window.location.href = "reservar.html?" + params.toString();
+    });
+  }
 
-  form.addEventListener("submit", event => {
-    event.preventDefault();
-    if (!property.value) {
-      property.focus();
-      notify("Selecciona primero Hornos o Lima.");
-      return;
-    }
-    if (!arrival.value || !departure.value) {
-      (arrival.value ? departure : arrival).focus();
-      notify("Indica las fechas de llegada y salida.");
-      return;
-    }
-    if (departure.value <= arrival.value) {
-      departure.focus();
-      notify("La salida debe ser posterior a la llegada.");
-      return;
-    }
-
-    const houseName = property.value === "hornos" ? "Hornos" : "Lima";
-    const dateFormat = value => new Date(value + "T12:00:00").toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" });
-    const summary = document.getElementById("search-summary");
-    summary.innerHTML = "";
-    const title = document.createElement("h3");
-    title.textContent = "Tu consulta está preparada";
-    const details = document.createElement("p");
-    details.textContent = houseName + " · " + dateFormat(arrival.value) + " al " + dateFormat(departure.value) + " · " + guests.value + (guests.value === "1" ? " huésped" : " huéspedes");
-    const note = document.createElement("small");
-    note.textContent = "Estas fechas aún no están verificadas. La disponibilidad y las condiciones deben confirmarse directamente antes de reservar.";
-    summary.append(title, details, note);
-    summary.hidden = false;
-    summary.scrollIntoView({ behavior: "smooth", block: "center" });
-  });
-
-  menuButton.addEventListener("click", () => {
-    const open = nav.classList.toggle("mobile-open");
-    menuButton.setAttribute("aria-expanded", String(open));
-    menuButton.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-    menuButton.textContent = open ? "×" : "☰";
-  });
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-    nav.classList.remove("mobile-open");
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Abrir menú");
-    menuButton.textContent = "☰";
-  }));
-  document.querySelectorAll('a[href="#search-form"]').forEach(link => link.addEventListener("click", () => {
-    if (link.dataset.property) property.value = link.dataset.property;
-  }));
+  const reserveForm = document.getElementById("reserve-form");
+  if (reserveForm) {
+    const params = new URLSearchParams(window.location.search);
+    const prop = document.getElementById("reserve-property");
+    const checkin = document.getElementById("reserve-checkin");
+    const checkout = document.getElementById("reserve-checkout");
+    const guests = document.getElementById("reserve-guests");
+    if (params.has("propiedad")) prop.value = params.get("propiedad");
+    if (params.has("llegada")) checkin.value = params.get("llegada");
+    if (params.has("salida")) checkout.value = params.get("salida");
+    if (params.has("huespedes")) guests.value = params.get("huespedes");
+    const today = new Date();
+    const minDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    checkin.min = minDate; checkout.min = checkin.value || minDate;
+    checkin.addEventListener("change", () => {
+      checkout.min = checkin.value || minDate;
+      if (checkout.value && checkout.value <= checkin.value) checkout.value = "";
+    });
+    reserveForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!prop.value || !checkin.value || !checkout.value || checkout.value <= checkin.value) {
+        document.getElementById("reserve-result").textContent = "Revisa la propiedad y las fechas. La salida debe ser posterior a la llegada.";
+        document.getElementById("reserve-result").hidden = false;
+        return;
+      }
+      const name = prop.value === "hornos" ? "Hornos" : "Lima";
+      const result = document.getElementById("reserve-result");
+      result.innerHTML = "";
+      const heading = document.createElement("h3"); heading.textContent = "Consulta preparada";
+      const detail = document.createElement("p");
+      detail.textContent = name + " · " + checkin.value + " al " + checkout.value + " · " + guests.value + " huésped(es)";
+      const warning = document.createElement("small");
+      warning.textContent = "Todavía no se ha consultado disponibilidad. Esta plataforma no ha enviado una reserva ni procesado un pago.";
+      result.append(heading, detail, warning); result.hidden = false;
+    });
+  }
 })();
