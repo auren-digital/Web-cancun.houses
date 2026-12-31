@@ -27,6 +27,9 @@ jobs:
             test -s "$file" || { echo "Missing required file: $file"; exit 1; }
           done
 
+      - name: Check JavaScript syntax
+        run: node --check app.js
+
       - name: Check Hostinger deployment secrets
         id: ftp
         env:
