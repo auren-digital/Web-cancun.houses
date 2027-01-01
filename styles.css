@@ -183,3 +183,8 @@ footer nav{flex-wrap:wrap}
  .floating-action{width:46px;min-width:46px;height:46px;padding:0}
  .floating-action-label{display:none}
 }
+
+/* Brand name displayed on two balanced lines */
+.brand-copy small{font:800 15px/1.2 Manrope,sans-serif;letter-spacing:-.04em;color:var(--navy);margin-top:0}
+@media(max-width:720px){.brand-copy small{font-size:clamp(11px,3vw,14px)}}
+@media(max-width:420px){.brand-copy small{font-size:10px}}
