@@ -209,12 +209,12 @@
   carey.className = "carey-widget";
   carey.innerHTML = `
     <button class="floating-action floating-chat carey-launcher" type="button" aria-label="Abrir chat con Carey" aria-expanded="false">
-      <span class="floating-action-icon" aria-hidden="true">🐢</span>
+      <span class="floating-action-icon carey-launcher-avatar" aria-hidden="true"><img src="1798824028739.jpg" alt=""></span>
       <span class="floating-action-label">Carey</span>
     </button>
     <section class="carey-panel" aria-label="Chat con Carey" aria-hidden="true">
       <header class="carey-head">
-        <div class="carey-head-avatar" aria-hidden="true">🐢</div>
+        <div class="carey-head-avatar" aria-hidden="true"><img src="1798824028739.jpg" alt=""></div>
         <div class="carey-head-copy"><strong>Carey</strong><span><i></i> Tu compañero de viaje</span></div>
         <button class="carey-close" type="button" aria-label="Cerrar chat">×</button>
       </header>
