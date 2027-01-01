@@ -28,7 +28,7 @@
     overlay.innerHTML = `
       <aside class="mobile-menu-drawer" role="dialog" aria-modal="true" aria-label="Menú principal">
         <div class="mobile-drawer-head">
-          <div><strong>Bienvenido a casa</strong><span>Bienvenido a Cancún</span></div>
+          <img class="mobile-drawer-logo" src="assets/logo-bienvenido-a-casa.jpg" alt="Bienvenido a casa, bienvenido a Cancún">
           <button class="mobile-drawer-close" type="button" aria-label="Cerrar menú">×</button>
           <i aria-hidden="true"></i>
         </div>
@@ -36,7 +36,7 @@
           <p>MENÚ PRINCIPAL</p>
           <div class="mobile-drawer-links"></div>
         </nav>
-        <div class="mobile-drawer-foot"><a href="contacto.html">Contáctanos <span>↗</span></a></div>
+        <div class="mobile-drawer-foot"><a class="mobile-drawer-call" href="tel:+529981457564"><span class="mobile-call-icon">☎</span><span class="mobile-call-copy"><strong>Llámanos</strong><small>+52 998 145 7564</small></span><span class="mobile-call-arrow">↗</span></a><a class="mobile-drawer-contact" href="contacto.html">Contáctanos</a></div>
       </aside>`;
     document.body.appendChild(overlay);
     const links = overlay.querySelector(".mobile-drawer-links");
