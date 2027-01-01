@@ -385,3 +385,45 @@ footer nav{flex-wrap:wrap}
   .search-panel .date-inputs input{font-size:8px;padding:3px 0}
   .search-panel .search-button{height:35px;margin:5px 5px 4px}
 }
+
+
+/* Final compact booking layout: remove unnecessary vertical rows */
+.search-panel{
+  min-height:0;
+  height:76px;
+  padding:5px 8px;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.8fr) 148px;
+}
+.search-panel .search-field{
+  padding:4px 8px;
+  column-gap:7px;
+  row-gap:0;
+}
+.search-panel .search-field label b{font-size:9px}
+.search-panel .search-field label small{font-size:7px}
+.search-panel .field-icon{font-size:17px}
+.search-panel .search-button{height:32px;margin-left:6px;font-size:9px}
+@media(max-width:1050px){
+  .search-panel{height:auto;min-height:0;padding:5px 7px}
+  .search-panel .search-field{padding:5px 7px}
+  .search-panel .search-button{height:32px;margin:4px 7px 5px}
+}
+@media(max-width:720px){
+  .search-panel{
+    height:auto;
+    min-height:0;
+    padding:5px;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    align-items:center;
+    row-gap:0;
+  }
+  .search-panel .destination-field{grid-column:1;grid-row:1}
+  .search-panel .search-field:nth-child(2){grid-column:1/-1;grid-row:2}
+  .search-panel .guests-field{grid-column:2;grid-row:1}
+  .search-panel .search-button{grid-column:1/-1;grid-row:3;height:32px;margin:4px 5px}
+  .search-panel .search-field{padding:5px 6px;min-height:42px}
+  .search-panel .search-field label b{font-size:9px}
+  .search-panel .search-field label small{font-size:7px}
+  .search-panel .field-icon{font-size:16px;width:18px}
+  .search-panel .date-inputs input{font-size:9px;padding:2px 0}
+}
