@@ -192,3 +192,59 @@ footer nav{flex-wrap:wrap}
 /* Official supplied logo: preserve proportions without cropping */
 .site-header .brand-mark{display:block;width:auto;height:112px;max-width:none;max-height:none;object-fit:contain;flex:none}
 @media(max-width:720px){.site-header .brand-mark{width:auto;height:84px;max-width:none;max-height:none;object-fit:contain}}
+
+/* Header logo hierarchy refinement */
+.site-header{
+  min-height:156px;
+  height:156px;
+  padding:8px 4%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:clamp(18px,2.2vw,34px);
+}
+.site-header .brand{
+  display:flex;
+  align-items:center;
+  flex:0 1 38%;
+  width:auto;
+  max-width:38%;
+  min-width:0;
+  gap:0;
+}
+.site-header .brand-mark{
+  display:block;
+  width:auto;
+  height:136px;
+  max-width:100%;
+  max-height:none;
+  object-fit:contain;
+  object-position:left center;
+  flex:0 1 auto;
+}
+.site-header .brand-copy{display:none}
+.site-header .main-nav{
+  flex:1 1 auto;
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(12px,1.5vw,24px);
+  min-width:0;
+}
+.site-header .main-nav a{white-space:nowrap}
+.site-header .header-actions{flex:0 0 auto;margin-left:0}
+@media(max-width:1000px) and (min-width:721px){
+  .site-header{min-height:132px;height:132px;padding-left:3%;padding-right:3%;gap:14px}
+  .site-header .brand{flex-basis:31%;max-width:31%}
+  .site-header .brand-mark{height:112px}
+  .site-header .main-nav{gap:10px;font-size:11px}
+}
+@media(max-width:720px){
+  .site-header{height:104px;min-height:104px;padding:5px 4%;gap:10px}
+  .site-header .brand{flex:1 1 auto;max-width:calc(100% - 48px);width:auto}
+  .site-header .brand-mark{height:92px;width:auto;max-width:100%;object-fit:contain}
+  .site-header .main-nav{display:none}
+  .site-header .main-nav.mobile-open{display:flex;position:absolute;top:104px;left:0;right:0;z-index:20;padding:10px 6% 16px;background:#fff;flex-direction:column;align-items:stretch;box-shadow:0 8px 18px #0b1b3d18}
+  .site-header .header-actions{margin-left:auto}
+}
