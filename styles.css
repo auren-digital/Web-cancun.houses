@@ -346,3 +346,42 @@ footer nav{flex-wrap:wrap}
 .carey-launcher-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%;border-radius:50%}
 .carey-head-avatar{overflow:hidden;padding:0!important}
 .carey-head-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%;border-radius:50%}
+
+
+/* Booking bar — compact, clean and balanced */
+.search-panel{
+  min-height:0;
+  padding:8px 10px;
+  border-radius:11px;
+}
+.search-panel .search-field{
+  padding:7px 11px;
+  column-gap:9px;
+  row-gap:2px;
+}
+.search-panel .field-icon{
+  font-size:19px;
+  line-height:1;
+  width:22px;
+  text-align:center;
+}
+.search-panel .search-field label b{font-size:10px;line-height:1.2}
+.search-panel .search-field label small{font-size:8px;line-height:1.2}
+.search-panel .search-field select{font-size:10px;padding:2px 0}
+.search-panel .date-inputs{gap:4px}
+.search-panel .date-inputs input{font-size:9px;padding:2px 0}
+.search-panel .search-button{height:37px;margin-left:8px;font-size:10px}
+@media(max-width:1050px){
+  .search-panel{padding:7px 9px}
+  .search-panel .search-field{padding:7px 9px}
+  .search-panel .search-button{height:36px;margin:6px 9px 7px}
+}
+@media(max-width:720px){
+  .search-panel{padding:6px;row-gap:0}
+  .search-panel .search-field{padding:6px 7px;column-gap:6px;row-gap:2px}
+  .search-panel .field-icon{font-size:17px;width:19px}
+  .search-panel .search-field label b{font-size:10px}
+  .search-panel .search-field label small{font-size:7px}
+  .search-panel .date-inputs input{font-size:8px;padding:3px 0}
+  .search-panel .search-button{height:35px;margin:5px 5px 4px}
+}
