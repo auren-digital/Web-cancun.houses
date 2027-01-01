@@ -663,3 +663,38 @@ body.menu-is-open{overflow:hidden}
   .mobile-drawer-foot{padding-left:16px;padding-right:16px}
 }
 @media(prefers-reduced-motion:reduce){.mobile-menu-overlay,.mobile-menu-drawer,.mobile-drawer-link{transition:none}}
+
+
+/* Ajuste final del menú móvil — paleta oficial Cancún */
+.mobile-drawer-head{background:#fff;border-bottom-color:#dcecf2}
+.mobile-drawer-head i{background:linear-gradient(90deg,#00B5D8 0%,#014E96 42%,#E60067 76%,#FF7300 100%)}
+.mobile-drawer-close{border-color:#d8e8ef;background:#f5fbfd;color:#014E96}
+.mobile-drawer-nav>p{color:#014E96}
+.mobile-drawer-link{border-color:#dcecf2;background:#fff;color:#0B1B3D}
+.mobile-drawer-link:hover,.mobile-drawer-link:focus-visible{background:#effaff;border-color:#00B5D8}
+.mobile-drawer-number{background:#e7f7fc;color:#014E96}
+.mobile-drawer-arrow{color:#E60067}
+.mobile-drawer-foot{border-top-color:#dcecf2;background:#f1f9fc}
+.mobile-drawer-call{border-color:#d8e8ef;background:#fff;color:#0B1B3D}
+.mobile-call-icon{background:#e5f7fc;color:#014E96}
+.mobile-call-arrow{color:#E60067}
+.mobile-drawer-contact{background:linear-gradient(105deg,#FF7300 0%,#E60067 100%);color:#fff}
+@media(max-width:720px){
+  .site-header .mobile-menu{
+    display:flex;align-items:center;justify-content:center;
+    width:44px;height:44px;min-width:44px;flex:0 0 44px;
+    margin:0;padding:0;position:relative;overflow:hidden;
+    border:1.5px solid #00B5D8;border-radius:11px;
+    background:#fff;color:transparent;font-size:0;line-height:0;
+    vertical-align:middle;
+  }
+  .site-header .mobile-menu::before{
+    content:"";display:block;position:absolute;left:50%;top:50%;
+    width:20px;height:15px;transform:translate(-50%,-50%);
+    background:
+      linear-gradient(#014E96 0 0) left top/20px 2px no-repeat,
+      linear-gradient(#014E96 0 0) left center/20px 2px no-repeat,
+      linear-gradient(#014E96 0 0) left bottom/20px 2px no-repeat;
+  }
+  .site-header .mobile-menu[aria-expanded="true"]{border-color:#E60067;background:#fff5f8}
+}
