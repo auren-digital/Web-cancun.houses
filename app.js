@@ -51,6 +51,18 @@
 
   let properties = [];
   const propertyBySlug = slug => properties.find(item => item.slug === slug);
+  const syncGuestCapacity = () => {
+    const guestSelect = $("reserve-guests");
+    const slug = $("reserve-property")?.value;
+    if (!guestSelect || !slug) return;
+    const capacity = Number(propertyBySlug(slug)?.maxGuests || ({ hornos: 8, lima: 10 }[slug]) || 10);
+    [...guestSelect.options].forEach(option => {
+      const count = Number(option.value);
+      option.disabled = count > capacity;
+      option.hidden = count > capacity;
+    });
+    if (Number(guestSelect.value) > capacity) guestSelect.value = String(capacity);
+  };
   const loadProperties = async () => {
     if (!API) return;
     try {
@@ -71,6 +83,7 @@
           reserveSelect.value = selected;
         }
       }
+      syncGuestCapacity();
       document.querySelectorAll("[data-property-card]").forEach(card => {
         const p = propertyBySlug(card.dataset.propertyCard);
         if (!p) return;
@@ -108,6 +121,8 @@
     if (params.has("salida")) departure.value = params.get("salida");
     if (params.has("huespedes")) guests.value = params.get("huespedes");
     setDateRules(arrival, departure);
+    property.addEventListener("change", syncGuestCapacity);
+    syncGuestCapacity();
 
     const checkAvailability = async () => {
       const selected = propertyBySlug(property.value);
