@@ -194,12 +194,88 @@
 
   loadProperties();
 
-  // Floating contact shortcuts are visual placeholders until the integrations are enabled.
-  const floatingActions = document.createElement("div");
-  floatingActions.className = "floating-actions";
-  floatingActions.setAttribute("aria-label","Accesos rápidos");
-  floatingActions.innerHTML = `
-    <button class="floating-action floating-chat" type="button" aria-label="Chat de ayuda, próximamente" title="Chat de ayuda · Próximamente"><span class="floating-action-icon" aria-hidden="true">✦</span><span class="floating-action-label">Chat</span></button>
-    <button class="floating-action floating-whatsapp" type="button" aria-label="WhatsApp, próximamente" title="WhatsApp · Próximamente"><svg viewBox="0 0 24 24" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 2C6.477 2 1.94 6.536 1.94 12.11c0 1.78.465 3.45 1.277 4.9L2 22l5.13-1.196a10.06 10.06 0 0 0 4.92 1.285h.004c5.572 0 10.108-4.536 10.108-10.109 0-2.7-1.05-5.238-2.96-7.147A10.04 10.04 0 0 0 12.05 2"/></svg></svg><span class="floating-action-label">WhatsApp</span></button>`;
-  document.body.appendChild(floatingActions);
+  // Carey — asistente de orientación para huéspedes.
+  const carey = document.createElement("section");
+  carey.className = "carey-widget";
+  carey.innerHTML = `
+    <button class="carey-launcher" type="button" aria-label="Abrir chat con Carey" aria-expanded="false">
+      <span class="carey-launcher-avatar" aria-hidden="true">🐢</span>
+      <span class="carey-launcher-copy"><strong>¿Te ayudo?</strong><small>Conoce a Carey</small></span>
+      <span class="carey-launcher-dot" aria-hidden="true"></span>
+    </button>
+    <section class="carey-panel" aria-label="Chat con Carey" aria-hidden="true">
+      <header class="carey-head">
+        <div class="carey-head-avatar" aria-hidden="true">🐢</div>
+        <div class="carey-head-copy"><strong>Carey</strong><span><i></i> Tu compañero de viaje</span></div>
+        <button class="carey-close" type="button" aria-label="Cerrar chat">×</button>
+      </header>
+      <div class="carey-messages" aria-live="polite">
+        <div class="carey-welcome">
+          <span class="carey-time">AHORA</span>
+          <p>¡Hola! Soy Carey 🐢<br>Qué gusto tenerte por aquí. Estoy para ayudarte a encontrar tu lugar ideal en Cancún.</p>
+        </div>
+        <div class="carey-quick-title">¿QUÉ TE GUSTARÍA HACER?</div>
+        <div class="carey-quick-actions">
+          <button type="button" data-carey="availability">Consultar disponibilidad <span>→</span></button>
+          <button type="button" data-carey="hornos">Conocer Casa Hornos <span>→</span></button>
+          <button type="button" data-carey="lima">Conocer Casa Lima <span>→</span></button>
+          <button type="button" data-carey="reservation">Ayuda con mi reservación <span>→</span></button>
+        </div>
+      </div>
+      <form class="carey-compose">
+        <input type="text" maxlength="500" placeholder="Escribe tu mensaje..." aria-label="Escribe tu mensaje" autocomplete="off">
+        <button type="submit" aria-label="Enviar mensaje">➤</button>
+      </form>
+      <div class="carey-footnote">Carey · Bienvenido a casa, bienvenido a Cancún</div>
+    </section>`;
+  document.body.appendChild(carey);
+
+  const careyPanel = carey.querySelector(".carey-panel");
+  const careyLauncher = carey.querySelector(".carey-launcher");
+  const careyMessages = carey.querySelector(".carey-messages");
+  const careyInput = carey.querySelector(".carey-compose input");
+  const careySetOpen = (open) => {
+    careyPanel.classList.toggle("is-open", open);
+    careyPanel.setAttribute("aria-hidden", String(!open));
+    careyLauncher.setAttribute("aria-expanded", String(open));
+    if (open) setTimeout(() => careyInput.focus(), 180);
+  };
+  careyLauncher.addEventListener("click", () => careySetOpen(!careyPanel.classList.contains("is-open")));
+  carey.querySelector(".carey-close").addEventListener("click", () => careySetOpen(false));
+
+  const careyReply = (message, reply, link) => {
+    const user = document.createElement("div");
+    user.className = "carey-user-message";
+    user.textContent = message;
+    careyMessages.appendChild(user);
+    const answer = document.createElement("div");
+    answer.className = "carey-reply";
+    answer.textContent = reply;
+    careyMessages.appendChild(answer);
+    if (link) {
+      const anchor = document.createElement("a");
+      anchor.className = "carey-inline-link";
+      anchor.href = link;
+      anchor.textContent = "Ver información";
+      careyMessages.appendChild(anchor);
+    }
+    careyMessages.scrollTop = careyMessages.scrollHeight;
+  };
+  const careyOptions = {
+    availability: ["Consultar disponibilidad", "¡Claro! Para revisar las fechas, abre nuestro buscador y selecciona la casa, llegada, salida y número de huéspedes.", "reservar.html"],
+    hornos: ["Conocer Casa Hornos", "¡Vamos a conocer Hornos! Aquí encontrarás la información de esta propiedad y podrás consultar tu estancia.", "hornos.html"],
+    lima: ["Conocer Casa Lima", "¡Vamos a conocer Lima! Aquí encontrarás la información de esta propiedad y podrás consultar tu estancia.", "lima.html"],
+    reservation: ["Ayuda con mi reservación", "Con gusto te ayudo a orientarte. Cuéntame si quieres consultar una solicitud, modificar fechas o resolver una duda."]
+  };
+  carey.querySelectorAll("[data-carey]").forEach(button => button.addEventListener("click", () => {
+    const option = careyOptions[button.dataset.carey];
+    careyReply(option[0], option[1], option[2]);
+  }));
+  carey.querySelector(".carey-compose").addEventListener("submit", event => {
+    event.preventDefault();
+    const message = careyInput.value.trim();
+    if (!message) return;
+    careyReply(message, "¡Gracias por escribirme! Por ahora puedo orientarte sobre nuestras dos casas y el proceso de consulta. Elige una de las opciones de arriba para continuar.", null);
+    careyInput.value = "";
+  });
 })();
