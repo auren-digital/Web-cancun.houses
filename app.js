@@ -198,10 +198,9 @@
   const carey = document.createElement("section");
   carey.className = "carey-widget";
   carey.innerHTML = `
-    <button class="carey-launcher" type="button" aria-label="Abrir chat con Carey" aria-expanded="false">
-      <span class="carey-launcher-avatar" aria-hidden="true">🐢</span>
-      <span class="carey-launcher-copy"><strong>¿Te ayudo?</strong><small>Conoce a Carey</small></span>
-      <span class="carey-launcher-dot" aria-hidden="true"></span>
+    <button class="floating-action floating-chat carey-launcher" type="button" aria-label="Abrir chat con Carey" aria-expanded="false">
+      <span class="floating-action-icon" aria-hidden="true">🐢</span>
+      <span class="floating-action-label">Carey</span>
     </button>
     <section class="carey-panel" aria-label="Chat con Carey" aria-hidden="true">
       <header class="carey-head">
