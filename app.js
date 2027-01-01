@@ -23,18 +23,48 @@
   const nav = document.querySelector(".main-nav");
   const menuButton = document.querySelector(".mobile-menu");
   if (menuButton && nav) {
-    menuButton.addEventListener("click", () => {
-      const open = nav.classList.toggle("mobile-open");
-      menuButton.setAttribute("aria-expanded", String(open));
-      menuButton.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-      menuButton.textContent = open ? "×" : "☰";
+    const overlay = document.createElement("div");
+    overlay.className = "mobile-menu-overlay";
+    overlay.innerHTML = `
+      <aside class="mobile-menu-drawer" role="dialog" aria-modal="true" aria-label="Menú principal">
+        <div class="mobile-drawer-head">
+          <div><strong>Bienvenido a casa</strong><span>Bienvenido a Cancún</span></div>
+          <button class="mobile-drawer-close" type="button" aria-label="Cerrar menú">×</button>
+          <i aria-hidden="true"></i>
+        </div>
+        <nav class="mobile-drawer-nav" aria-label="Menú principal">
+          <p>MENÚ PRINCIPAL</p>
+          <div class="mobile-drawer-links"></div>
+        </nav>
+        <div class="mobile-drawer-foot"><a href="contacto.html">Contáctanos <span>↗</span></a></div>
+      </aside>`;
+    document.body.appendChild(overlay);
+    const links = overlay.querySelector(".mobile-drawer-links");
+    [...nav.querySelectorAll("a")].forEach((link, index) => {
+      const item = document.createElement("a");
+      item.href = link.href;
+      item.className = "mobile-drawer-link";
+      item.innerHTML = `<span class="mobile-drawer-number">${String(index + 1).padStart(2,"0")}</span><span class="mobile-drawer-label">${link.textContent.trim()}</span><span class="mobile-drawer-arrow">›</span>`;
+      links.appendChild(item);
     });
-    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      nav.classList.remove("mobile-open");
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-label", "Abrir menú");
-      menuButton.textContent = "☰";
-    }));
+    const close = () => {
+      overlay.classList.remove("is-open");
+      menuButton.setAttribute("aria-expanded","false");
+      menuButton.setAttribute("aria-label","Abrir menú");
+      document.body.classList.remove("menu-is-open");
+    };
+    menuButton.setAttribute("aria-expanded","false");
+    menuButton.addEventListener("click", () => {
+      const open = !overlay.classList.contains("is-open");
+      overlay.classList.toggle("is-open",open);
+      menuButton.setAttribute("aria-expanded",String(open));
+      menuButton.setAttribute("aria-label",open ? "Cerrar menú" : "Abrir menú");
+      document.body.classList.toggle("menu-is-open",open);
+    });
+    overlay.querySelector(".mobile-drawer-close").addEventListener("click",close);
+    overlay.addEventListener("click",event => { if(event.target===overlay) close(); });
+    overlay.querySelectorAll("a").forEach(link=>link.addEventListener("click",close));
+    document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
   }
 
   const today = new Date();
