@@ -137,3 +137,49 @@ footer nav{flex-wrap:wrap}
  .featured .listing-grid{grid-template-columns:1fr;max-width:520px;gap:26px}
  .featured .stay-photo{height:clamp(210px,62vw,300px)}
 }
+
+
+/* Screenshot-led refinement: booking controls and floating shortcuts */
+.search-panel{
+  grid-template-columns:minmax(230px,1.05fr) minmax(300px,1.45fr) minmax(190px,.9fr) auto;
+  align-items:stretch;
+  gap:0;
+}
+.search-field{
+  min-width:0;
+  display:grid;
+  grid-template-columns:22px minmax(0,1fr);
+  grid-template-rows:auto auto;
+  align-content:center;
+  align-items:center;
+  column-gap:10px;
+  row-gap:5px;
+  padding:14px 16px;
+}
+.search-field>.field-icon{grid-column:1;grid-row:1 / span 2;align-self:center}
+.search-field>label{grid-column:2;grid-row:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.search-field>select,
+.search-field>.date-inputs{grid-column:2;grid-row:2;min-width:0;width:100%;max-width:100%}
+.search-field select{overflow:hidden;text-overflow:ellipsis}
+.date-inputs{display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);align-items:center;gap:7px}
+.date-inputs input{width:100%;min-width:0;max-width:100%;font-size:11px}
+.date-inputs span{text-align:center;color:#8995a2}
+.featured{padding-top:46px}
+.floating-actions{right:18px;bottom:18px;gap:8px}
+.floating-action{height:48px;min-width:48px;padding:0 13px;font-size:11px}
+@media(max-width:1050px){
+ .search-panel{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);row-gap:0}
+ .search-field{padding:12px}
+ .search-button{grid-column:1/-1;margin:8px 12px 12px}
+}
+@media(max-width:720px){
+ .search-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+ .search-field{padding:10px 8px;column-gap:7px}
+ .search-field>label b{font-size:11px}
+ .search-field>label small{font-size:8px}
+ .date-inputs{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr);gap:3px}
+ .date-inputs input{font-size:9px;padding:5px 2px}
+ .featured{padding-top:130px}
+ .floating-action{width:46px;min-width:46px;height:46px;padding:0}
+ .floating-action-label{display:none}
+}
