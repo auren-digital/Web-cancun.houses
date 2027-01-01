@@ -55,17 +55,21 @@
     if (!API) return;
     try {
       properties = await api("/properties");
-      const homeSelect = $("property");
-      if (homeSelect) {
-        const selected = homeSelect.value;
-        homeSelect.innerHTML = '<option value="">Hornos o Lima</option>' + properties.map(p => '<option value="' + escapeHtml(p.slug) + '">' + escapeHtml(p.name) + '</option>').join("");
-        homeSelect.value = selected;
-      }
-      const reserveSelect = $("reserve-property");
-      if (reserveSelect) {
-        const selected = new URLSearchParams(location.search).get("propiedad") || reserveSelect.value;
-        reserveSelect.innerHTML = '<option value="">Selecciona una casa</option>' + properties.map(p => '<option value="' + escapeHtml(p.slug) + '">' + escapeHtml(p.name) + '</option>').join("");
-        reserveSelect.value = selected;
+      // Keep the two local listings visible if the API has not been seeded yet.
+      // Replace the static options only when the API returns active properties.
+      if (properties.length) {
+        const homeSelect = $("property");
+        if (homeSelect) {
+          const selected = homeSelect.value;
+          homeSelect.innerHTML = '<option value="">Hornos o Lima</option>' + properties.map(p => '<option value="' + escapeHtml(p.slug) + '">' + escapeHtml(p.name) + '</option>').join("");
+          homeSelect.value = selected;
+        }
+        const reserveSelect = $("reserve-property");
+        if (reserveSelect) {
+          const selected = new URLSearchParams(location.search).get("propiedad") || reserveSelect.value;
+          reserveSelect.innerHTML = '<option value="">Selecciona una casa</option>' + properties.map(p => '<option value="' + escapeHtml(p.slug) + '">' + escapeHtml(p.name) + '</option>').join("");
+          reserveSelect.value = selected;
+        }
       }
       document.querySelectorAll("[data-property-card]").forEach(card => {
         const p = propertyBySlug(card.dataset.propertyCard);
