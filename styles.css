@@ -38,3 +38,63 @@ footer nav{display:flex;gap:14px}footer nav a{color:var(--ocean);font-weight:700
 .reserve-form input,.reserve-form select{max-width:100%}
 .reserve-form button:disabled{opacity:.65;cursor:wait}
 @media(max-width:640px){.reserve-contact-grid{grid-template-columns:1fr}}
+
+
+/* Final visual polish: alignment, spacing and responsive consistency */
+.site-header{gap:clamp(12px,2vw,28px)}
+.brand{flex:0 1 auto;min-width:0;max-width:42%}
+.brand-copy{min-width:0}
+.brand-copy strong{line-height:1.2}
+.main-nav{flex:1;justify-content:center;gap:clamp(12px,1.7vw,22px)}
+.main-nav a{line-height:1.45;text-align:center}
+.header-actions{flex:none}
+.content-wrap{width:100%}
+.section-title{align-items:center}
+.section-title>div{min-width:0}
+.listing-grid{align-items:stretch}
+.stay-card{display:flex;flex-direction:column}
+.stay-info{display:flex;flex:1;flex-direction:column;align-items:flex-start}
+.stay-info p{max-width:100%;white-space:normal;line-height:1.5;min-height:2.8em}
+.stay-info>strong{margin-top:auto;padding-top:5px}
+.guide-step{height:100%}
+.property-detail-copy,.contact-page>div,.experience-page>div{min-width:0}
+.related-links{align-items:center;flex-wrap:wrap}
+.reserve-form{width:min(100%,700px)}
+.reserve-form label{min-width:0}
+.reserve-form input,.reserve-form select,.reserve-form textarea{min-width:0}
+footer{gap:16px;flex-wrap:wrap;line-height:1.6}
+footer nav{flex-wrap:wrap}
+.floating-action{cursor:pointer}
+@media(max-width:1050px){
+ .brand{max-width:34%}
+ .brand-copy strong{font-size:14px}
+ .main-nav{gap:10px;font-size:11px}
+ .header-actions{gap:8px}
+}
+@media(max-width:720px){
+ .site-header{gap:10px}
+ .brand{max-width:calc(100% - 48px);flex:1}
+ .brand-copy strong{font-size:clamp(11px,3vw,14px);letter-spacing:-.025em}
+ .brand-copy small{font-size:8px}
+ .brand-copy em{font-size:10px}
+ .brand-mark{flex:none}
+ .main-nav.mobile-open{align-items:stretch;gap:0;padding:10px 6% 16px}
+ .main-nav.mobile-open a{width:100%;padding:12px 4px;text-align:left;border-bottom:1px solid #edf0f2}
+ .header-actions{margin-left:auto}
+ .section-title{gap:10px}
+ .stay-info p{min-height:0}
+ .guide-grid{align-items:stretch}
+ .related-links{align-items:flex-start}
+ footer{align-items:flex-start}
+}
+@media(max-width:420px){
+ .brand{gap:7px}
+ .brand-mark{width:40px;height:40px}
+ .brand-copy strong{font-size:10px}
+ .brand-copy small{font-size:7px}
+ .brand-copy em{font-size:9px}
+ .search-field{min-width:0}
+ .date-inputs{width:100%}
+ .date-inputs input{min-width:0}
+ .floating-action-label{font-size:11px}
+}
