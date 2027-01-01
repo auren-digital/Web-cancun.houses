@@ -264,3 +264,48 @@ footer nav{flex-wrap:wrap}
  .site-header .main-nav{gap:7px;font-size:9px}
  .site-header .host-link{padding:7px;font-size:9px}
 }
+
+/* Final header proportions: slimmer bar, stronger navigation typography */
+.site-header{
+  height:124px;
+  min-height:124px;
+  padding:5px 3.5%;
+  gap:clamp(14px,1.8vw,26px);
+}
+.site-header .brand{flex:0 1 36%;max-width:36%}
+.site-header .brand-mark{
+  height:110px;
+  width:auto;
+  max-width:100%;
+  object-fit:contain;
+}
+.site-header .main-nav{
+  flex:1 1 auto;
+  gap:clamp(12px,1.35vw,21px);
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:-.02em;
+}
+.site-header .main-nav a{
+  font-weight:750;
+  line-height:1.25;
+  padding:8px 0;
+}
+.site-header .host-link{
+  padding:10px 12px;
+  font-size:11px;
+  font-weight:750;
+}
+@media(max-width:1100px) and (min-width:721px){
+  .site-header{height:116px;min-height:116px;padding-left:2.5%;padding-right:2.5%;gap:12px}
+  .site-header .brand{flex-basis:32%;max-width:32%}
+  .site-header .brand-mark{height:102px}
+  .site-header .main-nav{gap:10px;font-size:11px}
+  .site-header .main-nav a{font-weight:750}
+}
+@media(max-width:720px){
+  .site-header{height:92px;min-height:92px;padding:4px 4%}
+  .site-header .brand{max-width:calc(100% - 48px)}
+  .site-header .brand-mark{height:82px;width:auto}
+  .site-header .main-nav.mobile-open{top:92px}
+}
