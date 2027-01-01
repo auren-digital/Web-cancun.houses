@@ -332,3 +332,10 @@ footer nav{flex-wrap:wrap}
 .carey-footnote{padding:0 12px 11px;text-align:center;color:#849797;font-size:9px}
 @media(max-width:600px){.carey-widget{right:13px;bottom:13px}.carey-panel{bottom:70px;width:calc(100vw - 26px);height:min(590px,calc(100dvh - 100px));min-height:390px}}
 @media(prefers-reduced-motion:reduce){.carey-panel{transition:none}}
+
+
+/* WhatsApp — botón flotante oficial restaurado junto a Carey */
+.whatsapp-floating{position:fixed;right:22px;bottom:84px;z-index:59;display:flex;align-items:center;justify-content:center;gap:9px;height:48px;min-width:48px;padding:0 14px;border:0;border-radius:999px;background:#20b96b;color:#fff;box-shadow:0 7px 22px #0b1b3d2b;font:800 11px/1 inherit;cursor:pointer;opacity:.97}
+.whatsapp-floating svg{display:block;width:25px;height:25px;fill:currentColor;flex:none}
+.whatsapp-floating:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media(max-width:720px){.whatsapp-floating{right:13px;bottom:70px;height:46px;min-width:46px;padding:0 13px}.whatsapp-floating svg{width:23px;height:23px}}
