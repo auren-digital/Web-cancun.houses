@@ -194,6 +194,16 @@
 
   loadProperties();
 
+  // WhatsApp — acceso visual restaurado; pendiente de configurar el número de atención.
+  const whatsappButton = document.createElement("button");
+  whatsappButton.className = "whatsapp-floating";
+  whatsappButton.type = "button";
+  whatsappButton.setAttribute("aria-label", "WhatsApp, próximamente");
+  whatsappButton.title = "WhatsApp — próximamente";
+  whatsappButton.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.04 3.2A12.7 12.7 0 0 0 5.12 22.4L3.3 28.8l6.56-1.72A12.7 12.7 0 1 0 16.04 3.2Zm0 23.1a10.4 10.4 0 0 1-5.3-1.45l-.38-.23-3.9 1.02 1.04-3.8-.25-.4a10.4 10.4 0 1 1 8.79 4.86Zm5.72-7.8c-.31-.16-1.84-.91-2.13-1.02-.29-.1-.5-.16-.71.16-.21.31-.81 1.02-.99 1.23-.18.21-.36.24-.67.08-.31-.16-1.31-.48-2.5-1.53-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.71-1.7-.97-2.33-.25-.61-.51-.53-.71-.54l-.6-.01c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.13 3.03 1.29 3.24c.16.21 2.22 3.39 5.38 4.75.75.32 1.33.51 1.79.65.75.24 1.43.2 1.97.12.6-.09 1.84-.75 2.1-1.48.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.6-.36Z"/></svg><span>WhatsApp</span>';
+  whatsappButton.addEventListener("click", () => notify("El canal de WhatsApp estará disponible próximamente."));
+  document.body.appendChild(whatsappButton);
+
   // Carey — asistente de orientación para huéspedes.
   const carey = document.createElement("section");
   carey.className = "carey-widget";
