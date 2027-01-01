@@ -427,3 +427,89 @@ footer nav{flex-wrap:wrap}
   .search-panel .field-icon{font-size:16px;width:18px}
   .search-panel .date-inputs input{font-size:9px;padding:2px 0}
 }
+
+
+/* Booking controls — shared baselines and consistent button alignment */
+.search-panel{
+  align-items:center;
+}
+.search-panel .search-field{
+  grid-template-rows:16px 22px;
+  align-content:center;
+  align-items:center;
+  min-height:48px;
+  padding-top:4px;
+  padding-bottom:4px;
+}
+.search-panel .search-field>label{
+  height:16px;
+  justify-content:center;
+  gap:0;
+  line-height:16px;
+}
+.search-panel .search-field>label b,
+.search-panel .search-field>label small{
+  display:block;
+  line-height:16px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.search-panel .search-field>label small{display:none}
+.search-panel .search-field>select,
+.search-panel .search-field>.date-inputs{
+  height:22px;
+  align-self:center;
+  display:flex;
+  align-items:center;
+  line-height:22px;
+}
+.search-panel .search-field>select{
+  padding:0;
+  margin:0;
+}
+.search-panel .date-inputs input{
+  height:22px;
+  line-height:22px;
+  padding:0;
+}
+.search-panel .search-button{
+  align-self:center;
+  justify-self:stretch;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  height:36px;
+  margin:0 0 0 8px;
+  padding:0 10px;
+  white-space:nowrap;
+  line-height:1;
+}
+.search-panel .search-button span{
+  display:inline-block;
+  line-height:1;
+  margin:0;
+}
+@media(max-width:1050px){
+  .search-panel .search-field{min-height:44px}
+  .search-panel .search-button{height:34px;margin:0 7px}
+}
+@media(max-width:720px){
+  .search-panel .search-field{
+    min-height:40px;
+    grid-template-rows:15px 20px;
+    align-content:center;
+    padding:3px 6px;
+  }
+  .search-panel .search-field>label{height:15px;line-height:15px}
+  .search-panel .search-field>label b{font-size:9px;line-height:15px}
+  .search-panel .search-field>select,
+  .search-panel .search-field>.date-inputs{height:20px;line-height:20px}
+  .search-panel .date-inputs input{height:20px;line-height:20px}
+  .search-panel .search-button{
+    height:32px;
+    margin:4px 5px;
+    justify-content:center;
+  }
+}
