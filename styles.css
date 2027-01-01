@@ -188,3 +188,7 @@ footer nav{flex-wrap:wrap}
 .brand-copy small{font:800 15px/1.2 Manrope,sans-serif;letter-spacing:-.04em;color:var(--navy);margin-top:0}
 @media(max-width:720px){.brand-copy small{font-size:clamp(11px,3vw,14px)}}
 @media(max-width:420px){.brand-copy small{font-size:10px}}
+
+/* Official supplied logo: preserve proportions without cropping */
+.site-header .brand-mark{object-fit:contain;display:block;width:64px;height:58px}
+@media(max-width:720px){.site-header .brand-mark{width:48px;height:46px}}
