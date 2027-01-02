@@ -317,4 +317,55 @@
     careyReply(message, "¡Gracias por escribirme! Por ahora puedo orientarte sobre nuestras dos casas y el proceso de consulta. Elige una de las opciones de arriba para continuar.", null);
     careyInput.value = "";
   });
+  // Public CMS: render only active content returned by the independent API.
+  const loadPublishedContent = async () => {
+    if (!API) return;
+    const pages = {
+      "home-hero": {
+        title: document.querySelector(".hero-copy h1"),
+        subtitle: document.querySelector(".hero-copy p"),
+        image: document.querySelector(".hero-photo")
+      },
+      "experience": {
+        title: document.querySelector(".experience-copy h2"),
+        subtitle: document.querySelector(".experience-copy p"),
+        body: document.querySelector(".host-section p"),
+        image: document.querySelector(".experience-image")
+      },
+      "booking-info": {
+        title: document.querySelector(".inner-hero h1"),
+        subtitle: document.querySelector(".inner-hero p"),
+        body: document.querySelector(".booking-warning")
+      },
+      "faq-intro": {
+        title: document.querySelector(".inner-hero h1"),
+        subtitle: document.querySelector(".inner-hero p")
+      }
+    };
+    const pageKey = document.body.dataset.cmsPage;
+    const keys = pageKey ? [pageKey] : Object.keys(pages);
+    for (const key of keys) {
+      const targets = pages[key];
+      if (!targets) continue;
+      try {
+        const content = await api("/content/" + encodeURIComponent(key));
+        if (targets.title && content.title) targets.title.textContent = content.title;
+        if (targets.subtitle && content.subtitle) targets.subtitle.textContent = content.subtitle;
+        if (targets.body && content.body) targets.body.textContent = content.body;
+        if (targets.image && content.imageUrl) {
+          try {
+            const url = new URL(content.imageUrl, location.href);
+            if (url.protocol === "https:" || url.protocol === "http:") {
+              targets.image.style.backgroundImage = "url(" + JSON.stringify(url.href) + ")";
+            }
+          } catch (_) {}
+        }
+      } catch (error) {
+        // Missing/unmigrated CMS content leaves the approved static copy visible.
+        console.info("CMS no disponible para " + key + ":", error.message);
+      }
+    }
+  };
+  loadPublishedContent();
+
 })();
